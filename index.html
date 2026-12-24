@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Chess engine from scratch</title>
+    <meta name="claude:search" content="A chess game against a home-made chess engine, on a deep blue board with a coral accent. Pick any version of the engine, from one that moves at random to the strongest, set its thinking time, and see its depth, score and best line. Two versions can also play each other, a rating graph shows how each one improved, and a log lists every test, including failed ideas." />
+    <meta name="description" content="Play every version of a chess engine that was built from nothing, one tested idea at a time." />
+    <meta name="theme-color" content="#2a3bd1" />
+    <link rel="icon" href="./icon.svg" />
+    <script type="module" crossorigin src="./assets/index-DJTSbMrc.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-psP3hm7j.css">
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="#play">Chess engine from scratch</a>
+      <nav aria-label="Pages">
+        <a href="#play">Play</a>
+        <a href="#watch">Watch</a>
+        <a href="#ratings">Ratings</a>
+        <a href="#log">Tests</a>
+      </nav>
+    </header>
+    <p id="problem" role="alert" hidden></p>
+    <main>
+      <section id="page-play" class="table">
+        <div class="board" aria-label="Chess board"></div>
+        <div class="side">
+          <h1 class="status" aria-live="polite">Setting up the board</h1>
+          <label class="wide">Opponent <select id="version"></select></label>
+          <div class="settings">
+            <label>You play <select id="side">
+              <option value="white">White</option><option value="black">Black</option>
+            </select></label>
+            <label>Thinking time <select id="time">
+              <option value="200">0.2 seconds</option><option value="1000">1 second</option>
+              <option value="3000">3 seconds</option><option value="10000">10 seconds</option>
+            </select></label>
+            <label>Looks ahead <select id="depth">
+              <option value="1">1 move</option><option value="2">2 moves</option>
+              <option value="3">3 moves</option><option value="4">4 moves</option>
+              <option value="6">6 moves</option><option value="0">No limit</option>
+            </select></label>
+          </div>
+          <p class="fixed" hidden>Versions 0 to 4 cannot manage their time. They always look equally far ahead, however long that takes.</p>
+          <div class="buttons">
+            <button type="button" id="undo">Take back</button>
+            <button type="button" id="new">New game</button>
+          </div>
+          <h2>What it is thinking</h2>
+          <div class="thinking"></div>
+          <h2>Moves</h2>
+          <ol class="moves" tabindex="0" aria-label="Moves so far"></ol>
+        </div>
+      </section>
+
+      <section id="page-watch" class="table" hidden>
+        <div class="board" aria-label="Chess board"></div>
+        <div class="side">
+          <h1 class="status" aria-live="polite">Two versions, one board</h1>
+          <label class="wide">First <span class="badge" id="color-1"></span><select id="first"></select></label>
+          <label class="wide">Second <span class="badge" id="color-2"></span><select id="second"></select></label>
+          <div class="settings">
+            <label>Time per move <select id="pace">
+              <option value="150">0.15 seconds</option><option value="500" selected>0.5 seconds</option>
+              <option value="1500">1.5 seconds</option><option value="5000">5 seconds</option>
+            </select></label>
+            <div class="score"><span>The first one has</span><p class="tally"></p></div>
+          </div>
+          <div class="buttons"><button type="button" id="go" class="main">Start</button></div>
+          <h2>What the last one to move was thinking</h2>
+          <div class="thinking"></div>
+          <h2>Moves</h2>
+          <ol class="moves" tabindex="0" aria-label="Moves so far"></ol>
+          <p class="quiet">Every opening is played twice, so that each version gets both colours.</p>
+        </div>
+      </section>
+
+      <section id="page-ratings" class="sheet" hidden>
+        <h1>How strong each version is</h1>
+        <p class="lead">Each point is a version. Choose one to see what changed. This is a rating within this project: the random mover is set to 0, and the numbers are not the same as ratings on chess websites.</p>
+        <div class="graph">
+          <div class="chart"></div>
+          <aside class="detail" aria-live="polite"></aside>
+        </div>
+        <p class="basis quiet"></p>
+        <details class="numbers"><summary>All the ratings as a table</summary>
+          <table><thead><tr><th>Version</th><th>What changed</th><th>Rating</th></tr></thead><tbody></tbody></table>
+        </details>
+      </section>
+
+      <section id="page-log" class="sheet" hidden>
+        <h1>Every idea had to win its place</h1>
+        <p class="lead">Each change was played against the version before it until the result was clear, or the change was undone. This is every test, including the ones that failed. The gain is in Elo points, with the margin of error.</p>
+        <div class="filters" role="group" aria-label="Show"></div>
+        <p class="key" aria-hidden="true"><i class="won"></i> Won <i class="drawn"></i> Drawn <i class="lost"></i> Lost</p>
+        <ol class="tests"></ol>
+      </section>
+    </main>
+    <footer>
+      <p>The engine is written in Rust, with no code or numbers from any other engine. It runs in your browser and sends nothing anywhere. It is slower here than as a program of its own, so expect a little less strength than the ratings suggest.</p>
+    </footer>
+  </body>
+</html>
