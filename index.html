@@ -8,8 +8,8 @@
     <meta name="description" content="Play every version of a chess engine that was built from nothing, one tested idea at a time." />
     <meta name="theme-color" content="#2a3bd1" />
     <link rel="icon" href="./icon.svg" />
-    <script type="module" crossorigin src="./assets/index-DJTSbMrc.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-psP3hm7j.css">
+    <script type="module" crossorigin src="./assets/index-D7-MyVtF.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-aHgVzOP5.css">
   </head>
   <body>
     <header>
@@ -78,7 +78,7 @@
 
       <section id="page-ratings" class="sheet" hidden>
         <h1>How strong each version is</h1>
-        <p class="lead">Each point is a version. Choose one to see what changed. This is a rating within this project: the random mover is set to 0, and the numbers are not the same as ratings on chess websites.</p>
+        <p class="lead">Each point is a version. Choose one to see what changed. The scale comes from games against Stockfish, a far stronger engine that can hold itself back to a set strength. It roughly matches the CCRL Blitz rating list for chess programs, not ratings on chess websites.</p>
         <div class="graph">
           <div class="chart"></div>
           <aside class="detail" aria-live="polite"></aside>
@@ -98,7 +98,7 @@
       </section>
     </main>
     <footer>
-      <p>The engine is written in Rust, with no code or numbers from any other engine. It runs in your browser and sends nothing anywhere. It is slower here than as a program of its own, so expect a little less strength than the ratings suggest.</p>
+      <p>The engine is written in Rust, with no code or numbers from any other engine. Since version 19 it judges positions with a small neural network, which learned only from the engine's own games. It runs in your browser and sends nothing anywhere. The ratings are for very quick moves, a few hundredths of a second each, so it plays better than they say when it has a second to think.</p>
     </footer>
   </body>
 </html>
