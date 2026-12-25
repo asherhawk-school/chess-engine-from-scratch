@@ -11,6 +11,6 @@ On the page you can:
 - see how strong each version is, and what changed
 - read every test, including the ideas that failed
 
-The engine is written in Rust, compiled to WebAssembly, and runs in your browser. Since version 19 it judges positions with a small neural network, which learned only from the engine's own games. Nothing you do on the page is sent anywhere.
+The engine is written in Rust, compiled to WebAssembly, and runs in your browser. Since version 19 it judges positions with a small neural network, which learned only from the engine's own games. Version 21 also has a small opening book, made from its own games, so it starts in many different ways. Nothing you do on the page is sent anywhere.
 
 This repository holds the finished page. The ratings come from games against Stockfish, held back to set strengths, at a few hundredths of a second a move. They roughly match the CCRL Blitz rating list for chess programs, not ratings on chess websites. The font is Schibsted Grotesk, under the [Open Font License](font-license.txt).
